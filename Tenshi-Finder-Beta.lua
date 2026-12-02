@@ -756,6 +756,7 @@ local function createFinder(D)
     end)
     local access=PREMIUM_EDITION and AUTO_KEY=='' and D.make('TextBox',{Text='',PlaceholderText='PREMIUM code (top 10)',Position=UDim2.new(0,10,1,-44),Size=UDim2.new(1,-20,0,34),ClearTextOnFocus=false,BackgroundColor3=Color3.fromRGB(45,48,60),TextColor3=Color3.new(1,1,1),TextSize=12},panel) or {Text=''} 
     local unlock=D.make('TextButton',{Text='PREMIUM',Position=UDim2.new(0.70,4,1,-52),Size=UDim2.new(0.30,-14,0,40),BackgroundColor3=Color3.fromRGB(210,170,35),TextColor3=Color3.new(1,1,1),TextSize=12},panel)
+    unlock.Visible=false -- remove the leftover Premium button from the panel
     -- Premium promotion and code-entry controls are intentionally hidden.
     access.Visible=false
     unlock.Visible=false
@@ -1406,7 +1407,7 @@ end)
                 if (tonumber(entry.joinerCount) or 0)>=limit-1 then D.nearFull=true;break end
             end
         end
-        queryStatus=data.tier=='premium' and string.format('PREMIUM | %d servers | %d reporters',data.servers or 0,data.participants or 0) or 'Updated'
+        queryStatus='Updated' -- do not display a Premium tier banner
         return true
     end
     local lastRender
@@ -1609,7 +1610,6 @@ end)
         ["MIN RARITY: Any"]='varesco_b07',
         ["MIN RARITY: Secret"]='varesco_b04',
         ["MIN RARITY: Cosmic"]='varesco_b03',
-        ["PREMIUM ON"]='varesco_b09',
         ["JOIN RANDOM SERVER"]='varesco_b10',
         ["MIN RARITY: Mythic"]='varesco_b02',
         ["TRY AGAIN"]='varesco_b14',
